@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Geography Commission</title>
+<meta name="description" content="The Applied Geography Commission (C24.03) of the International Geographical Union brings together academics and professionals who use geography to address real-world problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, factual, welcoming; a learned society's home page, not a sales page
+   IDEA: a survey map sheet; the commission's meetings since 2008 drawn as one route
+   PICTURE: contour field with a red route linking every meeting city, year by year
+   COLOUR and TYPE: map-paper white, survey blue fields, pin red accent; Public Sans
+   LAYOUT: header, hero with route band, about, meetings, publications, committee, join, footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#14202e,#e8eef5);--soft:light-dark(#4b5b6c,#a9b7c6);
+ --blue:light-dark(#123f73,#8fb8ec);--field:light-dark(#e7f0fa,#13233a);--line:light-dark(#c9d9ea,#24395a);
+ --red:light-dark(#d83a24,#ff6b52);--card:light-dark(#ffffff,#111c2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;color:var(--blue)}
+h3{font-size:19px;font-weight:600}
+p{max-width:68ch;margin:0 0 1em}
+.small{font-size:14px;color:var(--soft)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:16px}
+.brand svg{flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--red)}
+
+/* hero */
+.hero{background:var(--field);position:relative;overflow:hidden}
+.contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.contours{color:var(--line);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 70%);mask-image:linear-gradient(90deg,transparent 35%,#000 70%)}
+.contours path{vector-effect:non-scaling-stroke}
+.hero h1,.hero .lead,.hero .kicker{position:relative;z-index:1}
+@media(max-width:700px){.contours{opacity:.5}}
+.hero .wrap{position:relative}
+.kicker{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:12px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--red);color:#fff}
+.btn.ghost{border:2px solid var(--blue);color:var(--blue);background:var(--card)}
+
+/* route */
+.route-wrap{margin-top:clamp(32px,5vw,56px);overflow-x:auto;padding-bottom:8px}
+.route{position:relative;display:grid;grid-template-columns:repeat(11,minmax(92px,1fr));list-style:none;margin:0;padding:0;min-width:1012px}
+.route::before{content:"";position:absolute;left:5%;right:5%;top:62px;height:6px;border-radius:3px;background:var(--red)}
+.route li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px}
+.route .yr{font-weight:800;font-size:15px;height:44px;display:flex;align-items:flex-end;color:var(--blue)}
+.route .pin{width:22px;height:22px;margin:4px 0 10px;border-radius:50%;background:var(--card);border:5px solid var(--red);position:relative;z-index:1}
+.route li.now .pin{background:var(--red)}
+.route .city{font-weight:600;font-size:15px;line-height:1.25}
+.route .ctry{font-size:13px;color:var(--soft)}
+.route-note{margin-top:10px}
+
+/* about */
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.topics{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 16px}
+.topics li{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.panel{background:var(--field);border-radius:10px;padding:24px}
+.panel p:last-child{margin:0}
+
+/* meetings */
+.meetings{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.meetings li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.meetings .y{font-weight:800;font-size:22px;color:var(--red);line-height:1.2}
+.meetings h3{margin:0 0 4px}
+.meetings p{margin:0 0 6px}
+.meetings .meta{font-size:15px;color:var(--soft)}
+.sessions{margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.upcoming{border-left:6px solid var(--red);background:var(--field);padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:28px}
+.upcoming p{margin:0}
+
+/* committee */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.people li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.people .name{font-weight:600}
+.people .role{font-size:14px;font-weight:600;color:var(--red);margin-top:2px}
+.people .inst{font-size:15px;color:var(--soft);margin-top:6px}
+.alt{background:var(--field)}
+
+/* join */
+.join{background:light-dark(#123f73,#13233a);color:#fff}
+.join h2{color:#fff}
+.join a{color:#fff}
+.join .btn.primary{background:var(--red)}
+.join .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.join strong{overflow-wrap:anywhere;font-size:18px}
+.join-note{font-size:14px;margin-top:16px;opacity:.85}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16px}
+ .meetings li{grid-template-columns:minmax(0,1fr)}
+ .meetings .y{font-size:18px}
+ header .wrap{padding-block:6px}
+ nav a{padding:8px 0;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Applied Geography Commission, home">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 19c5-6 9 2 14-4s6-3 6-3" fill="none" stroke="#d83a24" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="15" r="3" fill="#d83a24"/></svg>
+   Applied Geography Commission
+  </a>
+  <nav aria-label="Main">
+   <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#meetings">Meetings</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#committee">Steering committee</a></li>
+    <li><a href="#join">Join</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero band" aria-labelledby="h-title">
+ <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(0.3) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(0.52) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(0.74) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(1) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(1.28) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(1.58) translate(-1010 -250)"/><path d="M880 120c120-40 260 10 280 110s-90 170-210 160-190-90-170-170 40-80 100-100z" transform="translate(1010 250) scale(1.9) translate(-1010 -250)"/></g>
+ </svg>
+ <div class="wrap">
+  <div class="kicker">International Geographical Union · Commission C24.03</div>
+  <h1 id="h-title">Applied Geography Commission</h1>
+  <p class="lead">We bring together academics and professionals who use geographical research to understand and address real-world social, economic and environmental problems.</p>
+  <div class="btns">
+   <a class="btn primary" href="#join">Join the mailing list</a>
+   <a class="btn ghost" href="#meetings">Meetings and events</a>
+  </div>
+
+  <div class="route-wrap" role="region" aria-label="Commission meetings, 2008 to 2026" tabindex="0">
+   <ol class="route">
+    <li><span class="yr">2008</span><span class="pin"></span><span class="city">Tunis</span><span class="ctry">Tunisia</span></li>
+    <li><span class="yr">2009</span><span class="pin"></span><span class="city">Saint-Dié</span><span class="ctry">France</span></li>
+    <li><span class="yr">2015</span><span class="pin"></span><span class="city">Bangkok</span><span class="ctry">Thailand</span></li>
+    <li><span class="yr">2016</span><span class="pin"></span><span class="city">Rhodes</span><span class="ctry">Greece</span></li>
+    <li><span class="yr">2017</span><span class="pin"></span><span class="city">Brisbane</span><span class="ctry">Australia</span></li>
+    <li><span class="yr">2018</span><span class="pin"></span><span class="city">Québec</span><span class="ctry">Canada</span></li>
+    <li><span class="yr">2019</span><span class="pin"></span><span class="city">L’Aquila</span><span class="ctry">Italy</span></li>
+    <li><span class="yr">2022</span><span class="pin"></span><span class="city">Paris</span><span class="ctry">France</span></li>
+    <li><span class="yr">2023</span><span class="pin"></span><span class="city">Lesvos</span><span class="ctry">Greece</span></li>
+    <li><span class="yr">2024</span><span class="pin"></span><span class="city">Dublin</span><span class="ctry">Ireland</span></li>
+    <li class="now"><span class="yr">2026</span><span class="pin"></span><span class="city">Uppsala</span><span class="ctry">Sweden</span></li>
+   </ol>
+  </div>
+  <p class="small route-note">Where the commission has met since 2008. Details of each meeting are listed below.</p>
+ </div>
+</section>
+
+<section id="about" class="band" aria-labelledby="h-about">
+ <div class="wrap cols">
+  <div>
+   <h2 id="h-about">About the commission</h2>
+   <p>The Applied Geography Commission is one of the thematic commissions of the <a href="https://igu-online.org/">International Geographical Union</a> (IGU). Our members apply geographical theory, data and methods to problems faced by governments, businesses and communities, and we are interested in how that research is used in policy and practice.</p>
+   <p>Members' interests are broad. A special issue of <em>Applied Spatial Analysis and Policy</em> gives a snapshot of the work, but it does not cover every area our members work in:</p>
+   <ul class="topics">
+    <li>Transport and mobility</li>
+    <li>Climate vulnerability</li>
+    <li>Smart data and individual behaviour</li>
+    <li>Geodemographics</li>
+    <li>Microsimulation</li>
+    <li>Migration</li>
+    <li>Health and public policy</li>
+   </ul>
+   <p>We organise sessions at IGU congresses and regional conferences, run our own symposia, often jointly with other IGU commissions, and edit special issues.</p>
+  </div>
+  <aside class="panel" aria-label="Get involved">
+   <h3>Get involved</h3>
+   <p>Membership is open to anyone working on applied geography, wherever they are based and at any career stage. There is no fee. Join the mailing list to hear about calls for papers, sessions and meetings.</p>
+   <p>We particularly welcome early career researchers and colleagues from the Global South.</p>
+   <p><a href="#join">How to join</a></p>
+  </aside>
+ </div>
+</section>
+
+<section id="meetings" class="band alt" aria-labelledby="h-meet">
+ <div class="wrap">
+  <h2 id="h-meet">Meetings and events</h2>
+  <div class="upcoming">
+   <p><strong>Coming up.</strong> Details of our next sessions and meetings will be posted here. Join the mailing list to hear about them first.</p>
+  </div>
+  <ol class="meetings" reversed>
+   <li>
+    <div class="y">2026</div>
+    <div>
+     <h3>The health and sustainability of left-behind places and distressed neighbourhoods: advances through applied geography</h3>
+     <p class="meta">Department of Human Geography, Uppsala University, Sweden · 9–11 September 2026</p>
+     <p>Organised jointly with the Department of Human Geography, Uppsala University, and the Healthy and Sustainable Places Data Service (HASP), University of Leeds. Keynotes from Professor Andrés Rodríguez-Pose (London School of Economics) and Professor Eva Andersson (Stockholm University). Themes included housing, segregation and inequalities; rural challenges; accessibility and transport; retail and food environments; AI, smart data and spatial analytics; ageing and wellbeing; and diversity and demographics. <a href="https://www.uu.se/institution/kulturgeografiska/samverkan/igu-conference">Conference page</a></p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2024</div>
+    <div>
+     <h3>35th International Geographical Congress</h3>
+     <p class="meta">Dublin, Ireland · 24–30 August 2024</p>
+     <p>The commission convened six sessions:</p>
+     <ul class="sessions">
+      <li>Applied approaches for healthy public policy</li>
+      <li>Applied Smart Data research</li>
+      <li>Geography and public policy: harnessing opportunities for engagement</li>
+      <li>Interface of social, medical and digital geography and its sustainability</li>
+      <li>Model coupling for applied geographical research</li>
+      <li>Politicising and reclaiming the impact agenda</li>
+     </ul>
+    </div>
+   </li>
+   <li>
+    <div class="y">2023</div>
+    <div>
+     <h3>Symposium on the relevance of applied population geography research</h3>
+     <p class="meta">University of the Aegean, Lesvos, Greece · 19–22 September 2023</p>
+     <p>Held jointly with the IGU Commission on Population Geography and the Department of Geography, University of the Aegean. <a href="https://igusymposium.geo.aegean.gr/web/sites/default/files/2023-09/Schedule_IGU_Lesvos_.pdf">Programme (PDF)</a></p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2022</div>
+    <div>
+     <h3>UGI-IGU Centennial Congress</h3>
+     <p class="meta">Paris, France · 18–22 July 2022</p>
+     <p>Two sessions on modelling individual behaviour in an applied geography context.</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2019</div>
+    <div>
+     <h3>Applied Geography Commission conference</h3>
+     <p class="meta">L’Aquila, Italy</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2018</div>
+    <div>
+     <h3>IGU Regional Conference: Appreciating Difference</h3>
+     <p class="meta">Québec City, Canada · 6–10 August 2018</p>
+     <p>Commission sessions held as part of the joint IGU and Canadian Association of Geographers conference.</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2017</div>
+    <div>
+     <h3>Geography Counts</h3>
+     <p class="meta">University of Queensland, Brisbane, Australia · 11–14 July 2017</p>
+     <p>Held in collaboration with the Institute of Australian Geographers.</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2016</div>
+    <div>
+     <h3>Applied Geography workshop</h3>
+     <p class="meta">Rhodes, Greece · 8–11 May 2016</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2015</div>
+    <div>
+     <h3>Applied Geography conference</h3>
+     <p class="meta">Bangkok, Thailand</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2009</div>
+    <div>
+     <h3>Meeting at the International Festival of Geography</h3>
+     <p class="meta">Saint-Dié-des-Vosges, France · 1–3 October 2009</p>
+    </div>
+   </li>
+   <li>
+    <div class="y">2008</div>
+    <div>
+     <h3>Meeting at the International Geographical Congress</h3>
+     <p class="meta">Tunis, Tunisia · 12–13 August 2008</p>
+    </div>
+   </li>
+  </ol>
+ </div>
+</section>
+
+<section id="publications" class="band" aria-labelledby="h-pub">
+ <div class="wrap">
+  <h2 id="h-pub">Publications</h2>
+  <ul class="meetings">
+   <li>
+    <div class="y">2021</div>
+    <div>
+     <h3>Special issue on applied geography</h3>
+     <p class="meta"><em>Applied Spatial Analysis and Policy</em></p>
+     <p>Papers from commission members on transport, climate vulnerability, smart data, geodemographics, microsimulation and migration. <a href="https://link.springer.com/article/10.1007/s12061-021-09425-z">Read on SpringerLink</a></p>
+    </div>
+   </li>
+  </ul>
+ </div>
+</section>
+
+<section id="committee" class="band alt" aria-labelledby="h-sc">
+ <div class="wrap">
+  <h2 id="h-sc">Steering committee</h2>
+  <ul class="people">
+   <li><div class="name">Nik Lomax</div><div class="role">Chair</div><div class="inst">University of Leeds, UK</div></li>
+   <li><div class="name">Will James</div><div class="role">Secretary</div><div class="inst">University of Leeds, UK</div></li>
+   <li><div class="name">Yan Liu</div><div class="inst">University of Queensland, Australia</div></li>
+   <li><div class="name">Minh Kieu</div><div class="inst">University of Auckland, New Zealand</div></li>
+   <li><div class="name">Qian (Chayn) Sun</div><div class="inst">RMIT University, Australia</div></li>
+   <li><div class="name">Thomas Wimark</div><div class="inst">Uppsala University, Sweden</div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="join" class="band join" aria-labelledby="h-join">
+ <div class="wrap cols">
+  <div>
+   <h2 id="h-join">Join and contact</h2>
+   <p>We use our mailing list to share calls for papers, session announcements and news from the IGU. To join, send a blank email from the address you want to use to:</p>
+   <p><strong>appgeogcom+subscribe@odu.edu</strong></p>
+   <p>You will get a confirmation email back; reply to it and you are on the list. You do not need a Google account.</p>
+   <div class="btns">
+    <a class="btn primary" href="mailto:appgeogcom+subscribe@odu.edu?subject=Subscribe">Join by email</a>
+    <a class="btn ghost" href="https://groups.google.com/a/odu.edu/g/appgeogcom">Join on Google Groups</a>
+   </div>
+   <p class="join-note">To leave, email appgeogcom+unsubscribe@odu.edu.</p>
+  </div>
+  <div>
+   <h3>Chair</h3>
+   <p>Nik Lomax<br>School of Geography, University of Leeds<br>n.m.lomax@leeds.ac.uk</p>
+   <h3>Follow the IGU</h3>
+   <p>News from across the Union is on the <a href="https://igu-online.org/">IGU website</a> and its e-newsletter.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Applied Geography Commission (C24.03), International Geographical Union</span>
+  <span>Earlier posts are archived at <a href="https://agcigu.wordpress.com/">agcigu.wordpress.com</a></span>
+ </div>
+</footer>
+
+</body>
+</html>
