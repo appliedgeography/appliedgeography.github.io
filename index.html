@@ -79,12 +79,13 @@ nav a:hover{color:var(--red)}
 
 /* meetings */
 .meetings{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.meetings li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.meetings>li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .meetings .y{font-weight:800;font-size:22px;color:var(--red);line-height:1.2}
 .meetings h3{margin:0 0 4px}
 .meetings p{margin:0 0 6px}
 .meetings .meta{font-size:15px;color:var(--soft)}
-.sessions{margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.sessions{margin:8px 0 0;padding-left:1.2em;font-size:15px;list-style:disc}
+.sessions li{padding:2px 0}
 .upcoming{border-left:6px solid var(--red);background:var(--field);padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:28px}
 .upcoming p{margin:0}
 
@@ -110,7 +111,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  body{font-size:16px}
- .meetings li{grid-template-columns:minmax(0,1fr)}
+ .meetings>li{grid-template-columns:minmax(0,1fr)}
  .meetings .y{font-size:18px}
  header .wrap{padding-block:6px}
  nav a{padding:8px 0;font-size:14px}
@@ -333,14 +334,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
  <div class="wrap cols">
   <div>
    <h2 id="h-join">Join and contact</h2>
-   <p>We use our mailing list to share calls for papers, session announcements and news from the IGU. To join, send a blank email from the address you want to use to:</p>
-   <p><strong>appgeogcom+subscribe@odu.edu</strong></p>
-   <p>You will get a confirmation email back; reply to it and you are on the list. You do not need a Google account.</p>
+   <p>We use our mailing list to share calls for papers, session announcements and news from the IGU. To join, email the Chair, Nik Lomax (n.m.lomax@leeds.ac.uk), with your name and institution and we will add you.</p>
    <div class="btns">
-    <a class="btn primary" href="mailto:appgeogcom+subscribe@odu.edu?subject=Subscribe">Join by email</a>
-    <a class="btn ghost" href="https://groups.google.com/a/odu.edu/g/appgeogcom">Join on Google Groups</a>
+    <a class="btn primary" href="mailto:n.m.lomax@leeds.ac.uk?subject=Join%20the%20Applied%20Geography%20Commission%20mailing%20list&amp;body=Name%3A%0AInstitution%3A%0ACountry%3A%0A">Email to join</a>
    </div>
-   <p class="join-note">To leave, email appgeogcom+unsubscribe@odu.edu.</p>
+   <p class="join-note">To leave the list at any time, email the Chair and we will remove you.</p>
   </div>
   <div>
    <h3>Chair</h3>
